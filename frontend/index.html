@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090f27">
+  <title>Силис — В основе каждого знания поиск</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="Силис — главная">
+        <span class="brand-mark"><img src="assets/silis-logo.webp" alt="Логотип Силис"></span>
+        <span>Силис</span>
+      </a>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+        <button class="nav-item" data-page="research"><span class="nav-icon">▱</span>Исследования</button>
+        <button class="nav-item" data-page="sources"><span class="nav-icon">▤</span>Источники</button>
+        <button class="nav-item" data-page="progress"><span class="nav-icon">▥</span>Прогресс</button>
+        <button class="nav-item" data-page="achievements"><span class="nav-icon">☆</span>Достижения</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Настройки</button>
+        <div class="profile">
+          <div class="avatar">У</div>
+          <div><strong>Ученик</strong><small>9 класс</small></div>
+          <button class="icon-button profile-settings" data-page="settings" aria-label="Настройки профиля">⚙</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small"><img src="assets/silis-logo.webp" alt=""></span>Силис</div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="globalSearchBtn" aria-label="Поиск">⌕</button>
+          <button class="icon-button notification-button" id="notificationsBtn" aria-label="Уведомления">♧<i></i></button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><p class="eyebrow">ПЛАТФОРМА ДЛЯ ОСОЗНАННОГО ОБУЧЕНИЯ</p><h1>Силис</h1><p>В основе каждого знания —<br>самостоятельный поиск.</p><button class="button button-primary" id="heroCreate">＋ Новое исследование</button></div>
+          <div class="hero-art" aria-hidden="true"><img src="assets/silis-logo.webp" alt=""></div>
+          <div class="hero-wave"></div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" id="quickCreate"><span class="tile-icon blue">＋</span><strong>Новая сессия</strong><small>Начать исследование</small></button>
+          <button class="quick-card" data-page="research"><span class="tile-icon purple">▱</span><strong>Мои исследования</strong><small>Продолжить работу</small></button>
+          <button class="quick-card" data-page="sources"><span class="tile-icon green">▤</span><strong>База источников</strong><small>Сохранённые материалы</small></button>
+          <button class="quick-card" data-page="mentor"><span class="tile-icon violet">✧</span><strong>ИИ-наставник</strong><small>Объяснит, подскажет, направит</small></button>
+        </div>
+
+        <section class="panel stages-panel">
+          <div class="section-heading"><div><p class="eyebrow">ТВОЙ МАРШРУТ</p><h2>Этапы исследования</h2></div><button class="text-button" id="showStages">Подробнее <span>→</span></button></div>
+          <div class="stages">
+            <div class="stage"><span class="stage-icon blue">◎</span><b>1</b><span>Определи<br>задачу</span></div><div class="stage-line"></div>
+            <div class="stage"><span class="stage-icon blue">⌕</span><b>2</b><span>Найди<br>информацию</span></div><div class="stage-line"></div>
+            <div class="stage"><span class="stage-icon purple">✧</span><b>3</b><span>Обратись<br>к ИИ</span></div><div class="stage-line"></div>
+            <div class="stage"><span class="stage-icon blue">♢</span><b>4</b><span>Проверь<br>источники</span></div><div class="stage-line"></div>
+            <div class="stage"><span class="stage-icon violet">▤</span><b>5</b><span>Сделай<br>вывод</span></div>
+          </div>
+        </section>
+
+        <div class="bottom-grid">
+          <section class="panel recent-panel"><div class="section-heading"><h2>Недавние исследования</h2><button class="text-button" data-page="research">Все →</button></div><div id="recentList"></div></section>
+          <section class="panel progress-panel"><div class="section-heading"><h2>Мой прогресс</h2><button class="text-button" data-page="progress">→</button></div><div class="progress-number"><strong id="progressNumber">72%</strong><div class="progress-track"><span id="progressBar" style="width:72%"></span></div></div><p class="muted">Средний прогресс по этапам исследований</p></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-research">
+        <div class="page-title-row"><div><p class="eyebrow">ТВОЯ РАБОТА</p><h1>Исследования</h1><p class="muted">Все учебные сессии в одном месте.</p></div><button class="button button-primary" id="researchCreate">＋ Создать</button></div>
+        <div class="toolbar"><label class="search-field">⌕ <input id="researchSearch" placeholder="Поиск по исследованиям..."></label><select id="researchFilter"><option value="all">Все исследования</option><option value="active">В процессе</option><option value="done">Завершённые</option></select></div>
+        <div class="research-grid" id="researchGrid"></div>
+      </section>
+
+      <section class="page" id="page-sources">
+        <div class="page-title-row"><div><p class="eyebrow">ИНФОРМАЦИОННАЯ ГРАМОТНОСТЬ</p><h1>Источники</h1><p class="muted">Собирай материалы и проверяй их надёжность.</p></div><button class="button button-primary" id="addSourceBtn">＋ Добавить источник</button></div>
+        <div class="toolbar"><label class="search-field">⌕ <input id="sourceSearch" placeholder="Поиск по источникам..."></label><select id="sourceFilter"><option value="all">Все источники</option><option value="checked">Проверенные</option><option value="unchecked">Не проверены</option></select></div>
+        <div class="source-list" id="sourceList"></div>
+        <div class="tip-card"><span class="tile-icon green">✓</span><div><strong>Не доверяй одному источнику</strong><p>Сравнивай сведения, проверяй автора, дату публикации и доказательства.</p></div></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-title-row"><div><p class="eyebrow">ТВОЁ РАЗВИТИЕ</p><h1>Прогресс</h1><p class="muted">Отслеживай, как меняется твой подход к поиску.</p></div></div>
+        <div class="stats-grid"><div class="panel stat-card"><span class="stat-icon blue">▱</span><strong id="statResearch">1</strong><small>Исследований</small></div><div class="panel stat-card"><span class="stat-icon green">▤</span><strong id="statSources">2</strong><small>Добавлено источников</small></div><div class="panel stat-card"><span class="stat-icon purple">✓</span><strong id="statChecked">1</strong><small>Проверено источников</small></div></div>
+        <div class="panel progress-detail"><h2>Алгоритм исследования</h2><p class="muted">Пять последовательных этапов помогают не пропускать важные действия.</p><div id="stageProgressList"></div></div>
+      </section>
+
+      <section class="page" id="page-achievements">
+        <div class="page-title-row"><div><p class="eyebrow">МАЛЕНЬКИЕ ПОБЕДЫ</p><h1>Достижения</h1><p class="muted">Отмечай полезные привычки исследователя.</p></div></div>
+        <div class="achievement-grid">
+          <div class="panel achievement"><span>🌱</span><div><strong>Первый шаг</strong><p>Создай своё первое исследование.</p></div><em id="achFirst">Выполнено</em></div>
+          <div class="panel achievement"><span>🔎</span><div><strong>Любознательность</strong><p>Добавь два источника к исследованию.</p></div><em id="achSources">В процессе</em></div>
+          <div class="panel achievement"><span>🛡️</span><div><strong>Фактчекер</strong><p>Проверь достоверность источника.</p></div><em id="achCheck">В процессе</em></div>
+          <div class="panel achievement"><span>✍️</span><div><strong>Своё мнение</strong><p>Сформулируй самостоятельный вывод.</p></div><em id="achConclusion">В процессе</em></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-mentor">
+        <div class="page-title-row"><div><p class="eyebrow">ПОМОЩЬ ВМЕСТО ГОТОВЫХ ОТВЕТОВ</p><h1>ИИ-наставник</h1><p class="muted">Разберёмся вместе — шаг за шагом.</p></div><span class="online-pill"><i></i> Деморежим</span></div>
+        <div class="mentor-layout"><div class="panel chat-panel"><div class="chat-head"><span class="tile-icon violet">✧</span><div><strong>ИИ-наставник</strong><small>Помогает думать самостоятельно</small></div></div><div class="chat-messages" id="chatMessages"><div class="bubble assistant">Привет! Я помогу разобраться в теме, подобрать поисковые запросы и проверить ход твоих рассуждений. С чего хочешь начать?</div></div><div class="suggestions"><button>Объясни сложное понятие</button><button>Помоги составить поисковый запрос</button><button>Как проверить источник?</button></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Напиши сообщение..." autocomplete="off"><button class="send-button" aria-label="Отправить">➤</button></form></div><aside class="panel mentor-note"><span class="tile-icon purple">✧</span><h3>Как работает наставник?</h3><p>Он не выполняет задание вместо тебя. Его задача — объяснить, задать наводящий вопрос и помочь найти следующий шаг.</p><div class="note-rule"><b>Подумай</b><span>Сначала сформулируй, что уже знаешь.</span></div><div class="note-rule"><b>Промпт</b><span>Задай ИИ конкретный вопрос.</span></div><div class="note-rule"><b>Проверь</b><span>Сверь ответ с независимыми источниками.</span></div></aside></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-title-row"><div><p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p><h1>Настройки</h1><p class="muted">Настрой интерфейс под себя.</p></div></div>
+        <div class="panel settings-panel"><h2>Профиль</h2><label class="form-label">Имя профиля<input value="Ученик" id="profileName"></label><label class="form-label">Класс<select><option>9 класс</option><option>8 класс</option><option>10 класс</option><option>11 класс</option></select></label><div class="setting-row"><div><strong>Сохранять данные на этом устройстве</strong><small>Демо-версия хранит исследования в браузере.</small></div><span class="online-pill"><i></i> Включено</span></div><button class="button button-secondary" id="clearData">Сбросить демоданные</button></div>
+      </section>
+      <footer class="footer">СИЛИС <span>•</span> В основе каждого знания — поиск.</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="research"><span>▱</span>Исследования</button><button data-page="sources"><span>▤</span>Источники</button><button data-page="progress"><span>▥</span>Прогресс</button></nav>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

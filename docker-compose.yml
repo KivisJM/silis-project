@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: silis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: silis
+      POSTGRES_USER: silis
+      POSTGRES_PASSWORD: silis_dev_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - silis_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U silis -d silis"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  silis_postgres_data:
